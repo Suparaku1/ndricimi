@@ -1,0 +1,36 @@
+# Ndalo shërbimin ekzistues të Ollama
+net stop ollama
+
+# Krijo/kontrollo konfigurimin
+if (-not (Test-Path "C:\Program Files\Ollama\config.json")) {
+    New-Item -Path "C:\Program Files\Ollama\config.json" -ItemType File -Force
+}
+
+# Shkruaj konfigurimin
+@"
+{
+    "OLLAMA_NUM_PARALLEL": 1,
+    "OLLAMA_MAX_LOADED_MODELS": 1,
+    "OLLAMA_THREADS": 2
+}
+"@ | Set-Content "C:\Program Files\Ollama\config.json"
+
+# Nis Ollama me konfigurim të ri
+$env:OLLAMA_HOST="0.0.0.0:11435"
+Start-Process "ollama" "serve"
+
+# Prit 5 sekonda që Ollama të niset
+Start-Sleep -Seconds 5
+
+# Pull TinyLlama model (nëse nuk është instaluar)
+ollama pull tinyllama
+
+# Testo modelin
+curl.exe -X POST http://localhost:11435/api/generate -H "Content-Type: application/json" -d '{
+    "model": "tinyllama",
+    "prompt": "Hello, how can I help with lighting systems?",
+    "stream": false
+}'
+
+# Lista e modeleve
+ollama list

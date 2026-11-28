@@ -1,0 +1,72 @@
+/* Stile shtesë për përshtatje të imta */
+.hero .btn-custom {
+    font-size: 1.1rem;
+    padding: 12px 30px;
+}
+
+.product-card .btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+}
+
+.creator-info p {
+    margin-bottom: 5px;
+}
+
+.team-photo i {
+    color: var(--primary);
+}
+
+.contact-info i {
+    font-size: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero {
+        padding: 80px 0 60px;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .product-body {
+        padding: 15px;
+    }
+    
+    .specs-table th, 
+    .specs-table td {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+    
+    .footer {
+        padding: 40px 0 20px;
+    }
+    
+    .footer h5 {
+        font-size: 1.1rem;
+    }
+    
+    .creator-info h6 {
+        font-size: 1rem;
+    }
+}
