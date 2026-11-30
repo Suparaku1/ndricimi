@@ -80,7 +80,7 @@ function send_order_email($order, $order_items) {
                          "Adresa: {$order['address']}, {$order['city']}\n" .
                          "Totali: " . number_format($order['total_price'], 2) . " €";
         
-        $mail->send();
+        deliver($mail);
         return true;
     } catch (Exception $e) {
         error_log("[" . date('Y-m-d H:i:s') . "] Gabim në dërgimin e email-it: " . $e->getMessage());
@@ -114,7 +114,7 @@ function send_custom_email($to_email, $to_name, $subject, $body) {
         $mail->Body = nl2br($body);
         $mail->AltBody = strip_tags($body);
         
-        $mail->send();
+        deliver($mail);
         return true;
     } catch (Exception $e) {
         error_log("Gabim në dërgimin e email-it: " . $e->getMessage());
@@ -124,7 +124,7 @@ function send_custom_email($to_email, $to_name, $subject, $body) {
 
 // Njofton adminin (ADMIN_EMAIL) për një formular/pyetje të re. Nuk e prish kurrë faqen nëse dështon.
 function notify_admin($subject, $fields, $reply_to = null, $reply_name = '') {
-    if (!SMTP_PASS) { error_log('notify_admin: SMTP_PASS nuk është vendosur'); return false; }
+    if (!SMTP_PASS && !getenv('RESEND_API_KEY')) { error_log('notify_admin: mungon RESEND_API_KEY dhe SMTP_PASS'); return false; }
     $mail = new PHPMailer(true);
     try {
         $mail->isSMTP();
@@ -143,10 +143,35 @@ function notify_admin($subject, $fields, $reply_to = null, $reply_name = '') {
             $text .= "$k: $v\n";
         }
         $mail->isHTML(true); $mail->Body = $html . "</table>"; $mail->AltBody = $text;
-        $mail->send();
+        deliver($mail);
         return true;
     } catch (Throwable $e) {
         error_log('notify_admin: ' . $e->getMessage());
         return false;
     }
+}
+
+
+// Dërgon email-in: me Resend (HTTPS) nëse RESEND_API_KEY është vendosur, përndryshe me SMTP.
+function deliver(PHPMailer $mail) {
+    $key = getenv('RESEND_API_KEY');
+    if (!$key) { $mail->send(); return; }
+    $from = getenv('RESEND_FROM') ?: 'Sistemi i Ndricimit Solar <onboarding@resend.dev>';
+    $payload = [
+        'from' => $from,
+        'to' => array_keys($mail->getAllRecipientAddresses()),
+        'subject' => $mail->Subject,
+        'html' => $mail->Body,
+        'text' => $mail->AltBody,
+    ];
+    $reply = array_keys($mail->getReplyToAddresses());
+    if ($reply) $payload['reply_to'] = $reply;
+    $ch = curl_init('https://api.resend.com/emails');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Authorization: Bearer ' . $key],
+        CURLOPT_POSTFIELDS => json_encode($payload),
+    ]);
+    $resp = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    if ($code < 200 || $code >= 300) throw new Exception("Resend HTTP $code: $resp");
 }
