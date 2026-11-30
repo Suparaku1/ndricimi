@@ -45,7 +45,7 @@ CREATE TABLE `blog_posts` (
 INSERT INTO `blog_posts` (`id`, `title`, `content`, `excerpt`, `image`, `author`, `category`, `created_at`) VALUES
 (1, 'Si të aplikoni për fondet e Erasmus+', 'Përmbajtja e plotë e postimit të blogut...', 'Një udhëzues i detajuar për aplikimin e suksesshëm për fondet e Erasmus+', 'blog1.jpg', 'Esmerald Suparaku', 'Erasmus+', '2025-07-11 09:35:26'),
 (2, 'Inovacionet e fundit në teknologjinë solare', 'Përmbajtja e plotë e postimit të blogut...', 'Eksploroni teknologjitë më të reja që po revolucionarizojnë industrinë solare', 'blog2.jpg', 'Gentjan Bicaku', 'Teknologjia Solare', '2025-07-11 09:35:26'),
-(3, 'Rasti studimi: Projekti në Shkodër me Erasmus+', 'Përmbajtja e plotë e postimit të blogut...', 'Një rast studimi i detajuar për projektin tonë me shkollën Peter Mahringer', 'blog3.jpg', 'Juljan Kasapi', 'Rasti Studimi', '2025-07-11 09:35:26');
+(3, 'Rasti studimi: Projekti në Shkodër me Erasmus+', 'Përmbajtja e plotë e postimit të blogut...', 'Një rast studimi i detajuar për projektin tonë me shkollën Peter Mahringer', 'blog3.jpg', 'Elida Mesi', 'Rasti Studimi', '2025-07-11 09:35:26');
 
 -- --------------------------------------------------------
 
@@ -312,7 +312,7 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`id`, `fullname`, `email`, `phone`, `password`, `role`, `created_at`) VALUES
 (8, 'Esmerald Suparaku', 'elektroniksuparaku@gmail.com', '0692710558', '$2y$10$ATxkk1AvsGgOZdHE4rw8ou/bPakg9f3SrnXD4OSSii1L0Lq96ZTpm', 'admin', '2025-07-08 09:53:14'),
 (9, 'Silvana Kasemi', 'silvanakasemi@gmail.com', '0692543076', '$2y$10$G4fV.b7THyPdupo0CK31.u2GolsgAlxMnuJe2KGzZg8IwzZHGizo.', 'admin', '2025-07-08 10:01:41'),
-(10, 'Juljan Kasapi', 'juljankasapi@gmail.com', '0698810796', '$2y$10$WbYssQxVXRFcSufXVtm.R.bCrVlb6AiE1C0CypYYKxXggMqXY0XoK', 'user', '2025-07-08 16:00:27');
+(10, 'Elida Mesi', 'juljankasapi@gmail.com', '0698810796', '$2y$10$WbYssQxVXRFcSufXVtm.R.bCrVlb6AiE1C0CypYYKxXggMqXY0XoK', 'user', '2025-07-08 16:00:27');
 
 --
 -- Indexes for dumped tables
