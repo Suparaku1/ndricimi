@@ -20,6 +20,7 @@ function send_order_email($order, $order_items) {
         $mail->Username   = SMTP_USER;
         $mail->Password   = SMTP_PASS;
         $mail->SMTPSecure = SMTP_SECURE;
+        $mail->Timeout    = 10;
         $mail->Port       = SMTP_PORT;
         $mail->CharSet    = 'UTF-8';
 
@@ -99,6 +100,7 @@ function send_custom_email($to_email, $to_name, $subject, $body) {
         $mail->Username   = SMTP_USER;
         $mail->Password   = SMTP_PASS;
         $mail->SMTPSecure = SMTP_SECURE;
+        $mail->Timeout    = 10;
         $mail->Port       = SMTP_PORT;
         $mail->CharSet    = 'UTF-8';
 
@@ -116,6 +118,35 @@ function send_custom_email($to_email, $to_name, $subject, $body) {
         return true;
     } catch (Exception $e) {
         error_log("Gabim në dërgimin e email-it: " . $e->getMessage());
+        return false;
+    }
+}
+
+// Njofton adminin (ADMIN_EMAIL) për një formular/pyetje të re. Nuk e prish kurrë faqen nëse dështon.
+function notify_admin($subject, $fields, $reply_to = null, $reply_name = '') {
+    if (!SMTP_PASS) { error_log('notify_admin: SMTP_PASS nuk është vendosur'); return false; }
+    $mail = new PHPMailer(true);
+    try {
+        $mail->isSMTP();
+        $mail->Host = SMTP_HOST; $mail->SMTPAuth = true;
+        $mail->Username = SMTP_USER; $mail->Password = SMTP_PASS;
+        $mail->SMTPSecure = SMTP_SECURE; $mail->Port = SMTP_PORT;
+        $mail->Timeout = 10; $mail->CharSet = 'UTF-8';
+        $mail->setFrom(SMTP_USER, 'Sistemi i Ndricimit Solar');
+        $mail->addAddress(ADMIN_EMAIL, 'Esmerald Suparaku');
+        if ($reply_to && filter_var($reply_to, FILTER_VALIDATE_EMAIL)) $mail->addReplyTo($reply_to, $reply_name);
+        $mail->Subject = $subject;
+        $html = "<h2>" . htmlspecialchars($subject) . "</h2><table cellpadding='6'>";
+        $text = $subject . "\n\n";
+        foreach ($fields as $k => $v) {
+            $html .= "<tr><td><strong>" . htmlspecialchars($k) . ":</strong></td><td>" . nl2br(htmlspecialchars((string)$v)) . "</td></tr>";
+            $text .= "$k: $v\n";
+        }
+        $mail->isHTML(true); $mail->Body = $html . "</table>"; $mail->AltBody = $text;
+        $mail->send();
+        return true;
+    } catch (Throwable $e) {
+        error_log('notify_admin: ' . $e->getMessage());
         return false;
     }
 }

@@ -311,7 +311,7 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `fullname`, `email`, `phone`, `password`, `role`, `created_at`) VALUES
 (8, 'Esmerald Suparaku', 'elektroniksuparaku@gmail.com', '0692710558', '$2y$10$ATxkk1AvsGgOZdHE4rw8ou/bPakg9f3SrnXD4OSSii1L0Lq96ZTpm', 'admin', '2025-07-08 09:53:14'),
-(9, 'Gentjan Bicaku', 'gentjan.bicaku@gmail.com', '0688089635', '$2y$10$G4fV.b7THyPdupo0CK31.u2GolsgAlxMnuJe2KGzZg8IwzZHGizo.', 'admin', '2025-07-08 10:01:41'),
+(9, 'Silvana Kasemi', 'silvanakasemi@gmail.com', '0692543076', '$2y$10$G4fV.b7THyPdupo0CK31.u2GolsgAlxMnuJe2KGzZg8IwzZHGizo.', 'admin', '2025-07-08 10:01:41'),
 (10, 'Juljan Kasapi', 'juljankasapi@gmail.com', '0698810796', '$2y$10$WbYssQxVXRFcSufXVtm.R.bCrVlb6AiE1C0CypYYKxXggMqXY0XoK', 'user', '2025-07-08 16:00:27');
 
 --
