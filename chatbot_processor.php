@@ -1,89 +1,63 @@
 <?php
-// Konfigurimi i databazës
-$host = 'localhost';
-$dbname = 'sistemi_ndricimit';
-$username = 'root';
-$password = '';
+header('Content-Type: application/json; charset=utf-8');
+require_once __DIR__ . '/config.php';
 
-// Krijimi i PDO
-try {
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch(PDOException $e) {
-    die(json_encode(['response' => 'Database connection error: ' . $e->getMessage()]));
-}
+function reply($t) { echo json_encode(['response' => $t], JSON_UNESCAPED_UNICODE); exit; }
 
-// Merr të dhënat nga front-endi
 $data = json_decode(file_get_contents('php://input'), true);
 $message = trim($data['message'] ?? '');
-$userId = $data['user_id'] ?? '';
+$userId = substr((string)($data['user_id'] ?? 'anon'), 0, 50);
+if ($message === '') reply('Ju lutem shkruani një mesazh.');
+$message = mb_substr($message, 0, 1000);
 
-if (empty($message)) {
-    die(json_encode(['response' => 'Please enter a message']));
+$pdo = Database::getInstance();
+function save($pdo, $u, $m, $isUser) {
+    try {
+        $pdo->prepare("INSERT INTO chat_messages (user_id, message, is_user, created_at) VALUES (?, ?, ?, NOW())")->execute([$u, $m, $isUser]);
+    } catch (PDOException $e) { error_log('chat save: ' . $e->getMessage()); }
 }
 
-// Ruaj mesazhin e përdoruesit në databazë
+// Historiku i fundit i bisedës
+$history = [];
 try {
-    $stmt = $pdo->prepare("INSERT INTO chat_messages (user_id, message, is_user, created_at) VALUES (?, ?, 1, NOW())");
-    $stmt->execute([$userId, $message]);
-} catch(PDOException $e) {
-    error_log('DB Error: ' . $e->getMessage());
-}
+    $st = $pdo->prepare("SELECT message, is_user FROM chat_messages WHERE user_id = ? ORDER BY id DESC LIMIT 6");
+    $st->execute([$userId]);
+    foreach (array_reverse($st->fetchAll(PDO::FETCH_ASSOC)) as $r) {
+        $history[] = ['role' => $r['is_user'] ? 'user' : 'assistant', 'content' => $r['message']];
+    }
+} catch (PDOException $e) {}
 
-// Krijo prompt të thjeshtë
-$systemPrompt = "You are a helpful assistant for lighting systems. Answer concisely in 1-2 sentences.\n\nQuestion: $message";
+save($pdo, $userId, $message, 1);
 
-// Thirrje në Ollama API
-$apiUrl = 'http://localhost:11435/api/generate';
-$requestData = [
-    'model' => 'tinyllama',
-    'prompt' => $systemPrompt,
-    'stream' => false,
-    'options' => [
-        'num_ctx' => 512,
-        'temperature' => 0.3,
-        'top_p' => 0.9,
-        'num_thread' => 2
-    ]
-];
+$key = getenv('OPENROUTER_API_KEY');
+if (!$key) reply('Chatbot-i nuk është konfiguruar: mungon OPENROUTER_API_KEY.');
 
-$ch = curl_init();
+$system = "Ti je asistenti virtual i Klubit të Robotikës dhe faqes 'Sistemi Inteligjent i Ndriçimit' (ndriçim inteligjent për shtëpi, hotele, biznese dhe qytete). "
+        . "Përgjigju shkurt (1-3 fjali) në gjuhën që përdor përdoruesi (parazgjedhja: shqip). Mos shpik çmime apo fakte që nuk i di.";
+$messages = array_merge([['role' => 'system', 'content' => $system]], $history, [['role' => 'user', 'content' => $message]]);
+
+$ch = curl_init('https://openrouter.ai/api/v1/chat/completions');
 curl_setopt_array($ch, [
-    CURLOPT_URL => $apiUrl,
     CURLOPT_POST => true,
-    CURLOPT_POSTFIELDS => json_encode($requestData),
     CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-    CURLOPT_TIMEOUT => 120,
-    CURLOPT_CONNECTTIMEOUT => 30
+    CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Authorization: Bearer ' . $key],
+    CURLOPT_POSTFIELDS => json_encode([
+        'model' => getenv('OPENROUTER_MODEL') ?: 'openai/gpt-4o-mini',
+        'messages' => $messages, 'max_tokens' => 300, 'temperature' => 0.4,
+    ]),
+    CURLOPT_TIMEOUT => 60,
 ]);
-
-$response = curl_exec($ch);
-$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-
-if (curl_errno($ch)) {
-    $errorMsg = curl_error($ch);
-    curl_close($ch);
-    die(json_encode(['response' => "Connection error: $errorMsg"]));
-}
-
+$resp = curl_exec($ch);
+$code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+if ($resp === false) { error_log('openrouter: ' . curl_error($ch)); reply('Nuk u lidha me shërbimin e AI. Provo përsëri.'); }
 curl_close($ch);
 
-if ($httpCode !== 200) {
-    die(json_encode(['response' => "Server error (HTTP $httpCode)"]));
+$j = json_decode($resp, true);
+$bot = $j['choices'][0]['message']['content'] ?? null;
+if ($code !== 200 || !$bot) {
+    error_log("openrouter HTTP $code: $resp");
+    reply('Gabim nga shërbimi i AI (HTTP ' . $code . '). Provo përsëri.');
 }
-
-$responseData = json_decode($response, true);
-$botResponse = $responseData['response'] ?? 'No response received. Please try again.';
-
-// Ruaj përgjigjen në databazë
-try {
-    $stmt = $pdo->prepare("INSERT INTO chat_messages (user_id, message, is_user, created_at) VALUES (?, ?, 0, NOW())");
-    $stmt->execute([$userId, $botResponse]);
-} catch(PDOException $e) {
-    error_log('DB Error: ' . $e->getMessage());
-}
-
-// Kthe përgjigjen
-header('Content-Type: application/json');
-echo json_encode(['response' => $botResponse]);
+$bot = trim($bot);
+save($pdo, $userId, $bot, 0);
+reply($bot);

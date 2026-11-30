@@ -2,10 +2,11 @@
 // Kontrollo nëse konstantet janë përcaktuar më parë
 if (!defined('DB_HOST')) {
     // Konfigurimi i bazës së të dhënave
-    define('DB_HOST', 'localhost');
-    define('DB_USER', 'root');
-    define('DB_PASS', '');
-    define('DB_NAME', 'sistemi_ndricimit');
+    define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
+    define('DB_PORT', getenv('DB_PORT') ?: '3306');
+    define('DB_USER', getenv('DB_USER') ?: 'root');
+    define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
+    define('DB_NAME', getenv('DB_NAME') ?: 'sistemi_ndricimit');
 }
 
 if (!defined('SITE_NAME')) {
@@ -15,7 +16,7 @@ if (!defined('SITE_NAME')) {
 
 if (!defined('BASE_URL')) {
     // URL bazë
-    $base_url = 'http://localhost/Sistemi_Inteligjent/';
+    $base_url = getenv('BASE_URL') ?: '/';
     if (substr($base_url, -1) !== '/') {
         $base_url .= '/';
     }
@@ -40,7 +41,7 @@ if (!defined('UPLOAD_DIR')) {
 define('ADMIN_EMAIL', 'sistemindricimit@gmail.com');
 define('SMTP_HOST', 'smtp.gmail.com');
 define('SMTP_USER', 'sistemindricimit@gmail.com');
-define('SMTP_PASS', 'idny gova nwgi iuzl'); // App password
+define('SMTP_PASS', getenv('SMTP_PASS') ?: ''); // App password
 define('SMTP_PORT', 587);
 define('SMTP_SECURE', 'tls');
 

@@ -1,0 +1,12 @@
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: sistemi_ndricimit
+    ports: ["3306:3306"]
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./sistemi_ndricimit.sql:/docker-entrypoint-initdb.d/init.sql:ro
+volumes:
+  dbdata:
