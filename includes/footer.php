@@ -3,9 +3,9 @@
             <div class="row">
                 <div class="col-md-4 mb-4">
                     <h5>Klubi i Robotikës</h5>
-                    <p><i class="fas fa-map-marker-alt me-2"></i> Shkolla Profesionale Elbasan</p>
-                    <p><i class="fas fa-envelope me-2"></i> info@shpe.al</p>
-                    <p><i class="fas fa-phone me-2"></i> +355 68 333 71 71</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Shkolla Teknike Elektrike " Gjergj Canco "</p>
+                    <p><i class="fas fa-globe me-2"></i> <a href="https://gjergjcanco.edu.al/" target="_blank" rel="noopener">https://gjergjcanco.edu.al/</a></p>
+                    <p><i class="fas fa-phone me-2"></i> 04 248 5858</p>
                 </div>
                 
                 <div class="col-md-4 mb-4">
@@ -16,9 +16,9 @@
                         <p class="mb-0"><i class="fas fa-envelope me-2"></i> elektroniksuparaku@gmail.com</p>
                     </div>
                     <div class="creator-info">
-                        <h6>Gentjan Bicaku</h6>
-                        <p class="mb-0"><i class="fas fa-phone me-2"></i> +355 68 80 89 635</p>
-                        <p class="mb-0"><i class="fas fa-envelope me-2"></i> gentjan.bicaku@gmail.com</p>
+                        <h6>Silvana Kasemi</h6>
+                        <p class="mb-0"><i class="fas fa-phone me-2"></i> +355 69 25 43 076</p>
+                        <p class="mb-0"><i class="fas fa-envelope me-2"></i> silvanakasemi@gmail.com</p>
                     </div>
                 </div>
                 
