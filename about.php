@@ -397,7 +397,7 @@ if (!defined('BASE_URL') || !defined('SITE_NAME')) {
                     <div class="team-member">
                         <img src="images/EsmeraldSuparaku.jpg" alt="Esmerald Suparaku" class="team-photo">
                         <h3>Esmerald Suparaku</h3>
-                        <p>Inxhinier Elektronike</p>
+                        <p>Krijuesi i projektit</p>
                         <p>Inxhinier i Elektronike me më shumë se 15 vjet përvojë në sistemet solare, robotike dhe IoT.</p>
                         <div class="mt-3">
                             <a href="tel:+355692710558" class="btn btn-sm btn-outline-primary"><i class="fab fa-phone"></i></a>
@@ -410,7 +410,7 @@ if (!defined('BASE_URL') || !defined('SITE_NAME')) {
                     <div class="team-member">
                         <img src="images/SilvanaKasemi.jpg" alt="Silvana Kasemi" class="team-photo">
                         <h3>Silvana Kasemi</h3>
-                        <p>Krijuese e projektit</p>
+                        <p>Inxhinier Elektronik</p>
                         <p>Pjesë e ekipit të Klubit të Robotikës.</p>
                         <div class="mt-3">
                                                         <a href="mailto:silvanakasemi@gmail.com" class="btn btn-sm btn-outline-primary"><i class="fas fa-envelope"></i></a>
