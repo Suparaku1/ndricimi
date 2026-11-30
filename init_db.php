@@ -15,3 +15,5 @@ if (!$pdo->query("SHOW TABLES LIKE 'users'")->fetch()) {
 
 // Migrim: Gentjan Bicaku -> Silvana Kasemi (databaza ekzistuese)
 $pdo->exec("UPDATE users SET fullname='Silvana Kasemi', email='silvanakasemi@gmail.com', phone='0692543076' WHERE email='gentjan.bicaku@gmail.com'");
+$pdo->exec("UPDATE users SET fullname='Elida Mesi' WHERE fullname='Juljan Kasapi'");
+$pdo->exec("UPDATE blog_posts SET author='Elida Mesi' WHERE author='Juljan Kasapi'");

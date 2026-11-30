@@ -420,13 +420,11 @@ if (!defined('BASE_URL') || !defined('SITE_NAME')) {
                 
                 <div class="col-md-4 mb-4">
                     <div class="team-member">
-                        <img src="images/JuljanKasapi.jpg" alt="Juljan Kasapi" class="team-photo">
-                        <h3>Juljan Kasapi</h3>
+                        <img src="images/ElidaMesi.jpg" alt="Elida Mesi" class="team-photo">
+                        <h3>Elida Mesi</h3>
                         <p>Menaxher Projekti</p>
                         <p>Ekspert në tregjet e energjisë së ripërtëritshme dhe zhvillime të qëndrueshme.</p>
                         <div class="mt-3">
-                            <a href="https://al.linkedin.com/in/juljankasapi" class="btn btn-sm btn-outline-primary"><i class="fab fa-linkedin"></i></a>
-                            <a href="mailto:juljan.kasapi@gmail.com" class="btn btn-sm btn-outline-primary"><i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                 </div>
