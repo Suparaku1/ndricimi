@@ -38,9 +38,9 @@ if (!defined('UPLOAD_DIR')) {
 }
 
 // Konfigurimi i SMTP për dërgimin e email-eve
-define('ADMIN_EMAIL', 'sistemindricimit@gmail.com');
+define('ADMIN_EMAIL', getenv('ADMIN_EMAIL') ?: 'elektroniksuparaku@gmail.com');
 define('SMTP_HOST', 'smtp.gmail.com');
-define('SMTP_USER', 'sistemindricimit@gmail.com');
+define('SMTP_USER', getenv('SMTP_USER') ?: 'sistemindricimit@gmail.com');
 define('SMTP_PASS', getenv('SMTP_PASS') ?: ''); // App password
 define('SMTP_PORT', 587);
 define('SMTP_SECURE', 'tls');

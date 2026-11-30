@@ -12,3 +12,6 @@ if (!$pdo->query("SHOW TABLES LIKE 'users'")->fetch()) {
     $pdo->exec(file_get_contents(__DIR__ . '/sistemi_ndricimit.sql'));
     echo "Database imported\n";
 } else echo "Database already initialised\n";
+
+// Migrim: Gentjan Bicaku -> Silvana Kasemi (databaza ekzistuese)
+$pdo->exec("UPDATE users SET fullname='Silvana Kasemi', email='silvanakasemi@gmail.com', phone='0692543076' WHERE email='gentjan.bicaku@gmail.com'");

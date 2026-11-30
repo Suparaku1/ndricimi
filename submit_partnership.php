@@ -2,6 +2,7 @@
 require_once 'config.php';
 require_once 'db.php';
 require_once 'helpers.php';
+require_once 'mail_functions.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fullname = $_POST['name'];
@@ -16,8 +17,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         VALUES (?, ?, ?, ?, 'partneritet')
     ", [$fullname, $email, "Aplikim për Partneritet: $municipality", $project_description]);
 
+    $last_id = db_last_insert_id();
+    notify_admin("Aplikim për Partneritet: $municipality", ['Emri' => $fullname, 'Bashkia' => $municipality, 'Email' => $email, 'Telefoni' => $phone, 'Përshkrimi' => $project_description], $email, $fullname);
+
     // Ruaj dokumentet në server nëse janë ngarkuar
-    if ($_FILES['documents']['error'] === UPLOAD_ERR_OK) {
+    if (($_FILES['documents']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
         $upload_dir = __DIR__ . '/uploads/partneritet/';
         if (!is_dir($upload_dir)) {
             mkdir($upload_dir, 0777, true);

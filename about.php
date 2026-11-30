@@ -20,7 +20,10 @@ if (!defined('BASE_URL') || !defined('SITE_NAME')) {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>css/style.css">
-    <link rel="icon" href="<?= BASE_URL ?>images/logo.png" type="image/png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <style>
         :root {
             --primary: #1a73e8;
@@ -397,21 +400,20 @@ if (!defined('BASE_URL') || !defined('SITE_NAME')) {
                         <p>Inxhinier Elektronike</p>
                         <p>Inxhinier i Elektronike me më shumë se 15 vjet përvojë në sistemet solare, robotike dhe IoT.</p>
                         <div class="mt-3">
-                            <a href="0692710558" class="btn btn-sm btn-outline-primary"><i class="fab fa-phone"></i></a>
-                            <a href="elektroniksuparaku@gmail.com" class="btn btn-sm btn-outline-primary"><i class="fas fa-envelope"></i></a>
+                            <a href="tel:+355692710558" class="btn btn-sm btn-outline-primary"><i class="fab fa-phone"></i></a>
+                            <a href="mailto:elektroniksuparaku@gmail.com" class="btn btn-sm btn-outline-primary"><i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                 </div>
                 
                 <div class="col-md-4 mb-4">
                     <div class="team-member">
-                        <img src="images/GentjanBicaku.jpg" alt="Gentjan Bicaku" class="team-photo">
-                        <h3>Gentjan Bicaku</h3>
-                        <p>Inxhinier Mjedisi</p>
-                        <p>Specialist në studimet per mjedisin.</p>
+                        <img src="images/SilvanaKasemi.jpg" alt="Silvana Kasemi" class="team-photo">
+                        <h3>Silvana Kasemi</h3>
+                        <p>Krijuese e projektit</p>
+                        <p>Pjesë e ekipit të Klubit të Robotikës.</p>
                         <div class="mt-3">
-                            <a href="https://al.linkedin.com/in/gentjan-bicaku-66730895" class="btn btn-sm btn-outline-primary"><i class="fab fa-linkedin"></i></a>
-                            <a href="gentjan.bicaku@gmail.com" class="btn btn-sm btn-outline-primary"><i class="fas fa-envelope"></i></a>
+                                                        <a href="mailto:silvanakasemi@gmail.com" class="btn btn-sm btn-outline-primary"><i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                 </div>
@@ -424,7 +426,7 @@ if (!defined('BASE_URL') || !defined('SITE_NAME')) {
                         <p>Ekspert në tregjet e energjisë së ripërtëritshme dhe zhvillime të qëndrueshme.</p>
                         <div class="mt-3">
                             <a href="https://al.linkedin.com/in/juljankasapi" class="btn btn-sm btn-outline-primary"><i class="fab fa-linkedin"></i></a>
-                            <a href="juljan.kasapi@gmail.com" class="btn btn-sm btn-outline-primary"><i class="fas fa-envelope"></i></a>
+                            <a href="mailto:juljan.kasapi@gmail.com" class="btn btn-sm btn-outline-primary"><i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                 </div>

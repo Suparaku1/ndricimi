@@ -2,6 +2,7 @@
 require_once 'db.php';
 require_once 'includes/header.php';
 require_once 'helpers.php';
+require_once 'mail_functions.php';
 
 // Procesimi i formës së kontaktit
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -32,8 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         VALUES (?, ?, ?, ?, 'konsultim')
     ", [$fullname, $email, "Konsultim Profesional: $application", $message_content]);
 
-    // Dërgo email nëse është e nevojshme
-    // ...
+    notify_admin("Konsultim i ri: $application", ['Emri' => $fullname, 'Email' => $email, 'Telefoni' => $phone, 'Aplikacioni' => $application, 'Qyteti' => $city, 'Shteti' => $state, 'Komentet' => $comments], $email, $fullname);
 }
 ?>
 
