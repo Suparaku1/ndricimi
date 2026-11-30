@@ -1,0 +1,4 @@
+.git
+.env
+.agent-sessions
+docker-compose.yml
