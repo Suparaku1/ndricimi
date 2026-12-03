@@ -118,34 +118,6 @@ if (!defined('BASE_URL') || !defined('SITE_NAME')) {
             font-size: 2rem;
         }
         
-        .team-section {
-            padding: 100px 0;
-            background-color: #f9f9f9;
-        }
-        
-        .team-member {
-            text-align: center;
-            padding: 30px;
-            border-radius: 10px;
-            transition: all 0.3s ease;
-            background: white;
-            height: 100%;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-        }
-        
-        .team-member:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-        }
-        
-        .team-photo {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin: 0 auto 20px;
-            border: 5px solid var(--primary);
-        }
         
         .timeline-section {
             padding: 100px 0;
@@ -384,53 +356,6 @@ if (!defined('BASE_URL') || !defined('SITE_NAME')) {
         </div>
     </section>
 
-    <section class="team-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <h2 class="section-title">Ekipi Jonë</h2>
-                </div>
-            </div>
-            
-            <div class="row mt-5">
-                <div class="col-md-4 mb-4">
-                    <div class="team-member">
-                        <img src="images/EsmeraldSuparaku.jpg" alt="Esmerald Suparaku" class="team-photo">
-                        <h3>Esmerald Suparaku</h3>
-                        <p>Krijuesi i projektit</p>
-                        <p>Inxhinier i Elektronike me më shumë se 15 vjet përvojë në sistemet solare, robotike dhe IoT.</p>
-                        <div class="mt-3">
-                            <a href="tel:+355692710558" class="btn btn-sm btn-outline-primary"><i class="fab fa-phone"></i></a>
-                            <a href="mailto:elektroniksuparaku@gmail.com" class="btn btn-sm btn-outline-primary"><i class="fas fa-envelope"></i></a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-4 mb-4">
-                    <div class="team-member">
-                        <img src="images/SilvanaKasemi.jpg" alt="Silvana Kasemi" class="team-photo">
-                        <h3>Silvana Kasemi</h3>
-                        <p>Inxhinier Elektronik</p>
-                        <p>Pjesë e ekipit të Klubit të Robotikës.</p>
-                        <div class="mt-3">
-                                                        <a href="mailto:silvanakasemi@gmail.com" class="btn btn-sm btn-outline-primary"><i class="fas fa-envelope"></i></a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-4 mb-4">
-                    <div class="team-member">
-                        <img src="images/ElidaMesi.jpg" alt="Elida Mesi" class="team-photo">
-                        <h3>Elida Mesi</h3>
-                        <p>Menaxher Projekti</p>
-                        <p>Ekspert në tregjet e energjisë së ripërtëritshme dhe zhvillime të qëndrueshme.</p>
-                        <div class="mt-3">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <section class="timeline-section">
         <div class="container">
@@ -487,67 +412,6 @@ if (!defined('BASE_URL') || !defined('SITE_NAME')) {
         </div>
     </section>
 
-    <!-- Shtoni në fund të about.php para fundit -->
-<section class="testimonials py-5 bg-light">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12 text-center mb-5">
-                <h2 class="section-title">Dëshmi nga Partnerët Tanë</h2>
-                <p class="lead">Çfarë thonë bashkitë me të cilat kemi bashkëpunuar</p>
-            </div>
-        </div>
-        
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="testimonial-card p-4">
-                    <div class="quote mb-3">
-                        <i class="fas fa-quote-left fa-2x text-primary"></i>
-                    </div>
-                    <p class="mb-4">"Implementimi i sistemeve të ndriçimit solar nga <?= SITE_NAME ?> ka transformuar qendrën e qytetit tonë. Kursimet janë të dukshme dhe banorët janë shumë të kënaqur me cilësinë e ndriçimit."</p>
-                    <div class="author d-flex align-items-center">
-                        <img src="<?= BASE_URL ?>images/GledianLlatja.jpg" alt="Kryetari i Elbasanit" class="rounded-circle me-3" width="60">
-                        <div>
-                            <h5 class="mb-0">Gledian Llatja</h5>
-                            <p class="mb-0"><small>Kryetar i Bashkisë së Elbasanit</small></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-md-4 mb-4">
-                <div class="testimonial-card p-4">
-                    <div class="quote mb-3">
-                        <i class="fas fa-quote-left fa-2x text-primary"></i>
-                    </div>
-                    <p class="mb-4">"Projekti në Shkodër ishte një sukses i madh. Sistemet e ndriçimit solar funksionojnë shkëlqyeshëm dhe kanë bërë që shkolla jonë të bëhet një model për qëndrueshmërinë."</p>
-                    <div class="author d-flex align-items-center">
-                        <img src="<?= BASE_URL ?>images/BenetBeci.jpg" alt="Drejtori i Shkollës" class="rounded-circle me-3" width="60">
-                        <div>
-                            <h5 class="mb-0">Benet Beci</h5>
-                            <p class="mb-0"><small>Kryetar i Bashkisë së Shkodër</small></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-md-4 mb-4">
-                <div class="testimonial-card p-4">
-                    <div class="quote mb-3">
-                        <i class="fas fa-quote-left fa-2x text-primary"></i>
-                    </div>
-                    <p class="mb-4">"Bashkëpunimi me <?= SITE_NAME ?> për projektin e ndriçimit në Parkun e Madh ka qenë jashtëzakonisht profesional. Sistemet janë me cilësi të lartë dhe kanë kaluar pritshmëritë tona."</p>
-                    <div class="author d-flex align-items-center">
-                        <img src="<?= BASE_URL ?>images/AnuelaRistani.jpg" alt="Zv. Kryetari i Tiranës" class="rounded-circle me-3" width="60">
-                        <div>
-                            <h5 class="mb-0">Anuela Ristani</h5>
-                            <p class="mb-0"><small>Nënkryetarja e Bashkisë së Tiranë</small></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 
     <?php include 'includes/footer.php'; ?>
 
