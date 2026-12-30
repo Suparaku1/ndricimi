@@ -8,7 +8,8 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = trim($_POST['password'] ?? '');
     
-    if ($password === '12345678') {
+    $expected = getenv('ADMIN_REGISTER_PASSWORD');
+    if ($expected && hash_equals($expected, $password)) {
         $_SESSION['admin_registration'] = true;
         header('Location: register.php');
         exit;

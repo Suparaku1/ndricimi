@@ -29,33 +29,33 @@ try {
 
 save($pdo, $userId, $message, 1);
 
-$key = getenv('OPENROUTER_API_KEY');
-if (!$key) reply('Chatbot-i nuk është konfiguruar: mungon OPENROUTER_API_KEY.');
+$key = getenv('GROQ_API_KEY');
+if (!$key) reply('Chatbot-i nuk është konfiguruar: mungon GROQ_API_KEY.');
 
 $system = "Ti je asistenti virtual i Klubit të Robotikës dhe faqes 'Sistemi Inteligjent i Ndriçimit' (ndriçim inteligjent për shtëpi, hotele, biznese dhe qytete). "
         . "Përgjigju shkurt (1-3 fjali) në gjuhën që përdor përdoruesi (parazgjedhja: shqip). Mos shpik çmime apo fakte që nuk i di.";
 $messages = array_merge([['role' => 'system', 'content' => $system]], $history, [['role' => 'user', 'content' => $message]]);
 
-$ch = curl_init('https://openrouter.ai/api/v1/chat/completions');
+$ch = curl_init('https://api.groq.com/openai/v1/chat/completions');
 curl_setopt_array($ch, [
     CURLOPT_POST => true,
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Authorization: Bearer ' . $key],
     CURLOPT_POSTFIELDS => json_encode([
-        'model' => getenv('OPENROUTER_MODEL') ?: 'openai/gpt-4o-mini',
-        'messages' => $messages, 'max_tokens' => 300, 'temperature' => 0.4,
+        'model' => getenv('GROQ_MODEL') ?: 'openai/gpt-oss-120b',
+        'messages' => $messages, 'max_completion_tokens' => 1024, 'reasoning_effort' => 'low', 'temperature' => 0.4,
     ]),
     CURLOPT_TIMEOUT => 60,
 ]);
 $resp = curl_exec($ch);
 $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-if ($resp === false) { error_log('openrouter: ' . curl_error($ch)); reply('Nuk u lidha me shërbimin e AI. Provo përsëri.'); }
+if ($resp === false) { error_log('groq: ' . curl_error($ch)); reply('Nuk u lidha me shërbimin e AI. Provo përsëri.'); }
 curl_close($ch);
 
 $j = json_decode($resp, true);
 $bot = $j['choices'][0]['message']['content'] ?? null;
 if ($code !== 200 || !$bot) {
-    error_log("openrouter HTTP $code: $resp");
+    error_log("groq HTTP $code: $resp");
     reply('Gabim nga shërbimi i AI (HTTP ' . $code . '). Provo përsëri.');
 }
 $bot = trim($bot);
